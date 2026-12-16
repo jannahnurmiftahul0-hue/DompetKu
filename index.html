@@ -449,4 +449,32 @@
         var t = dataTx[i];
         baris.push(t.date + ',' + (t.type === 'income' ? 'Pemasukan' : 'Pengeluaran') + ',' + t.category + ',"' + t.note + '",' + t.amount);
       }
-     
+      var blob = new Blob([baris.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      var link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'DompetKu.csv';
+      link.click();
+    }
+
+    function isiContoh() {
+      var hariIni = new Date().toISOString().split('T')[0];
+      dataTx = [
+        { id: 1, type: 'income', amount: 5000000, category: 'Gaji', date: hariIni, note: 'Gaji Bulanan' },
+        { id: 2, type: 'expense', amount: 35000, category: 'Makanan & Minuman', date: hariIni, note: 'Makan siang' },
+        { id: 3, type: 'expense', amount: 100000, category: 'Tagihan & Pulsa', date: hariIni, note: 'Paket data' }
+      ];
+      simpanStorage();
+      gantiTab('grafik');
+    }
+
+    function hapusSemua() {
+      if (!confirm('Hapus semua data transaksi?')) return;
+      dataTx = [];
+      simpanStorage();
+      renderData();
+    }
+
+    renderData();
+  </script>
+</body>
+</html>
